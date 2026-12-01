@@ -1,0 +1,14 @@
+{
+  "name": "arena-5",
+  "version": "1.0.0",
+  "description": "ARENA 5 - top-down 2D multiplayer shooter pro 5 hracu (socket.io + Docker)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "license": "MIT"
+}

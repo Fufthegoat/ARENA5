@@ -1,0 +1,9 @@
+services:
+  arena5:
+    build: .
+    container_name: arena5
+    ports:
+      - "8080:3000"   # na hostitelu: http://localhost:8080
+    restart: unless-stopped
+    environment:
+      - PORT=3000

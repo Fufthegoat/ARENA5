@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARENA 5 — 5player top-down shooter</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ============ LOBBY ============ -->
+  <div id="lobby" class="screen">
+    <div class="panel">
+      <h1 class="logo">ARENA<span>5</span></h1>
+      <p class="sub">2–5 hráčů · respawny · 10 zabití = výhra</p>
+
+      <label class="lbl">Tvoje přezdívka</label>
+      <input id="name" maxlength="14" placeholder="zadej přezdívku" autocomplete="off" />
+
+      <div id="lobbyMain">
+        <div class="row">
+          <button id="btnCreate" class="btn primary">⚔️ Vytvořit hru</button>
+        </div>
+        <div class="row joinrow">
+          <input id="joinCode" maxlength="5" placeholder="KÓD" autocomplete="off" />
+          <button id="btnJoin" class="btn">Připojit</button>
+        </div>
+        <div id="err" class="err"></div>
+      </div>
+
+      <div id="roomBox" class="hidden">
+        <div class="codebox">Kód místnosti:&nbsp; <b id="roomCode"></b></div>
+        <div id="playerList" class="plist"></div>
+        <div id="readyHint" class="hint"></div>
+        <div id="err2" class="err"></div>
+        <div class="row">
+          <button id="btnReady" class="btn">Připraven ✅</button>
+          <button id="btnStart" class="btn primary hidden" disabled>Zahájit hru ▶</button>
+          <button id="btnLeave" class="btn ghost">Odejít</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="feed"></div>
+    <div id="aliveCtn"></div>
+    <div id="killCtn"></div>
+    <div id="bottomHud">
+      <div id="hpWrap"><div id="hpBar"></div><span id="hpTxt"></span></div>
+      <div id="wpn"></div>
+    </div>
+    <canvas id="minimap" width="180" height="120"></canvas>
+    <div id="specMsg" class="hidden"></div>
+  </div>
+
+  <!-- ============ GAME OVER ============ -->
+  <div id="over" class="screen hidden">
+    <div class="panel">
+      <h1 id="winTitle" class="logo">KONEC</h1>
+      <p class="sub" id="winSub"></p>
+      <div id="scoreboard" class="score"></div>
+      <div class="row">
+        <button id="btnRematch" class="btn primary">🔁 Rematch</button>
+        <button id="btnAgain" class="btn">🏠 Zpět do lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ZABITO ============ -->
+  <div id="died" class="hidden">
+    <div>☠️ BYL JSI ZABIT</div>
+    <small id="respawnTxt">respawn…</small>
+  </div>
+
+  <script src="/shared/game-data.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>
